@@ -1,0 +1,82 @@
+version: "3.9"
+
+# ── Shared config ─────────────────────────────────────────────────────────────
+x-app-env: &app-env
+  MODEL_PATH: /app/models/model_quantized.onnx
+  TOKENIZER_NAME: distilbert-base-uncased-finetuned-sst-2-english
+  MODEL_VERSION: distilbert-sst2-int8-v1
+  MAX_BATCH_SIZE: "32"
+  MAX_SEQUENCE_LENGTH: "128"
+  INTRA_OP_NUM_THREADS: "4"
+  LOG_LEVEL: INFO
+  ENABLE_METRICS: "true"
+
+services:
+
+  # ── Inference server ─────────────────────────────────────────────────────
+  app:
+    build:
+      context: .
+      target: runtime          # Use the lean production stage
+    image: ml-deployment:local
+    container_name: ml-app
+    ports:
+      - "8000:8000"
+    environment:
+      <<: *app-env
+    volumes:
+      # Mount the quantized model so you don't have to rebuild the image
+      - ./models:/app/models:ro
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    restart: unless-stopped
+    networks:
+      - ml-net
+
+  # ── Prometheus ────────────────────────────────────────────────────────────
+  prometheus:
+    image: prom/prometheus:v2.53.0
+    container_name: ml-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.retention.time=7d"
+    depends_on:
+      app:
+        condition: service_healthy
+    networks:
+      - ml-net
+    restart: unless-stopped
+
+  # ── Grafana ───────────────────────────────────────────────────────────────
+  grafana:
+    image: grafana/grafana:11.0.0
+    container_name: ml-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - grafana-data:/var/lib/grafana
+    depends_on:
+      - prometheus
+    networks:
+      - ml-net
+    restart: unless-stopped
+
+volumes:
+  prometheus-data:
+  grafana-data:
+
+networks:
+  ml-net:
+    driver: bridge

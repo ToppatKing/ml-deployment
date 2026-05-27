@@ -1,0 +1,34 @@
+# Git
+.git/
+.gitignore
+
+# Python artefacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Models (baked separately; mount at runtime)
+models/
+
+# Docs / non-runtime files
+README.md
+docs/
+benchmarks/
+
+# CI/CD
+.github/
+
+# Docker compose override
+docker-compose.override.yml

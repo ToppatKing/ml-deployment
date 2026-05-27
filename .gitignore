@@ -1,0 +1,36 @@
+# Secrets
+.env
+.env.local
+config/local.yaml
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+htmlcov/
+coverage.xml
+.coverage
+
+# Models (large binary files — use Git LFS or artifact storage)
+# The models/README.md placeholder IS tracked; binaries are not.
+models/*.onnx
+models/*.pt
+models/*.bin
+*.onnx
+*.pt
+*.bin
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
