@@ -1,8 +1,8 @@
 # End-to-End High-Performance Model Deployment
 
-[![CI](https://github.com/yourusername/ml-deployment/actions/workflows/ci.yml/badge.svg)](https://github.com/yourusername/ml-deployment/actions/workflows/ci.yml)
-[![CD](https://github.com/yourusername/ml-deployment/actions/workflows/cd.yml/badge.svg)](https://github.com/yourusername/ml-deployment/actions/workflows/cd.yml)
-[![Docker](https://img.shields.io/badge/docker-ghcr.io-blue)](https://github.com/yourusername/ml-deployment/pkgs/container/ml-deployment)
+[![CI](https://github.com/ToppatKing/ml-deployment/actions/workflows/ci.yml/badge.svg)](https://github.com/ToppatKing/ml-deployment/actions/workflows/ci.yml)
+[![CD](https://github.com/ToppatKing/ml-deployment/actions/workflows/cd.yml/badge.svg)](https://github.com/ToppatKing/ml-deployment/actions/workflows/cd.yml)
+[![Docker](https://img.shields.io/badge/docker-ghcr.io-blue)](https://github.com/ToppatKing/ml-deployment/pkgs/container/ml-deployment)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -74,7 +74,7 @@ Production deployment of **DistilBERT** (sentiment classification) with ONNX qua
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/yourusername/ml-deployment.git
+git clone https://github.com/ToppatKing/ml-deployment.git
 cd ml-deployment
 pip install -e ".[dev]"
 ```
