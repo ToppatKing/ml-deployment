@@ -16,11 +16,11 @@ Production deployment of **DistilBERT** (sentiment classification) with ONNX qua
 ┌─────────────────────────────────────────────────────────────────────┐
 │                        DEPLOYMENT STACK                             │
 │                                                                     │
-│  ┌─────────────┐   ┌──────────────┐   ┌──────────────────────────┐ │
-│  │  HuggingFace│   │  ONNX Export │   │  Dynamic INT8            │ │
-│  │  DistilBERT │──▶│  + Graph     │──▶│  Quantization            │ │
-│  │  SST-2      │   │  Optimization│   │  (~50% size, ~2× faster) │ │
-│  └─────────────┘   └──────────────┘   └──────────────────────────┘ │
+│  ┌─────────────┐   ┌──────────────┐   ┌──────────────────────────┐  │
+│  │  HuggingFace│   │  ONNX Export │   │  Dynamic INT8            │  │
+│  │  DistilBERT │─▶│  + Graph      │─▶│  Quantization            │  │
+│  │  SST-2      │   │  Optimization│   │  (~50% size, ~2× faster) │  │
+│  └─────────────┘   └──────────────┘   └──────────────────────────┘  │
 │                                                  │                  │
 │                                                  ▼                  │
 │  ┌───────────────────────────────────────────────────────────────┐  │
@@ -45,12 +45,12 @@ Production deployment of **DistilBERT** (sentiment classification) with ONNX qua
 │       │  build)     │        └──────────────┘                       │
 │       └─────────────┘                                               │
 │              │                                                      │
-│   ┌──────────┴──────────────────────────────────────┐              │
-│   │              GitHub Actions CI/CD               │              │
-│   │                                                 │              │
-│   │  PR  → lint → type-check → test → build image  │              │
-│   │  main → tag → push GHCR → deploy (self-hosted)  │              │
-│   └─────────────────────────────────────────────────┘              │
+│   ┌──────────┴──────────────────────────────────────┐               │
+│   │              GitHub Actions CI/CD               │               │
+│   │                                                 │               │
+│   │  PR  → lint → type-check → test → build image   │               │
+│   │  main → tag → push GHCR → deploy (self-hosted)  │               │
+│   └─────────────────────────────────────────────────┘               │
 └─────────────────────────────────────────────────────────────────────┘
 ```
 
